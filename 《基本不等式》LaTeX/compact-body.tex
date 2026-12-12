@@ -1,0 +1,27 @@
+% Loom compact full-content edition.
+% Load in the preamble, then call \loomcompactbody after the cover and TOC.
+% The optional argument preserves a custom section label, for example:
+%   \loomcompactbody[第\chapterordinal 章]
+
+% Disable the full-height decoration before \loomcover registers it.
+\renewcommand{\loomrail}{}
+
+% Use this as the solution box's base style instead of knotindigo.
+% knotcommon keeps spacing and page breaks without inherited rules or tiles.
+\tcbset{loomcompactsolution/.style={knotcommon, colback=white}}
+
+\newcommand{\loomcompactbody}[1][\thesection]{%
+  \newgeometry{top=1.5cm, bottom=1.7cm, left=1.8cm, right=2.4cm,
+    marginparwidth=1.75cm, marginparsep=0.3cm, headsep=10pt}%
+  % marginnote records the cover's text width at the start of the document.
+  \edef\marginnotetextwidth{\the\textwidth}%
+  \titleformat{\section}[block]
+    {\headingfont\bfseries\color{indigo}\fontsize{15}{18}\selectfont}
+    {#1}{0.65em}{}
+    [\vspace{1pt}{\color{madder}\rule{\linewidth}{0.5pt}}]%
+  \titlespacing*{\section}{0pt}{12pt plus 2pt}{6pt}%
+  \titleformat{\subsection}[block]
+    {\headingfont\bfseries\color{indigo}\fontsize{13}{16}\selectfont}
+    {\thesubsection}{0.6em}{}%
+  \titlespacing*{\subsection}{0pt}{12pt plus 2pt}{6pt}%
+}

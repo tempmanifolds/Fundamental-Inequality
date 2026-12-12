@@ -361,9 +361,9 @@
 % \loomcover{title}{subtitle}{author}{date}   -- enables the rail afterwards
 \newcommand{\loomcover}[4]{%
   \begin{titlepage}\thispagestyle{empty}\centering
-    \vspace*{2.0cm}
-    {\weaveemblem{132}\par}%主图
-    \vspace{1.3cm}
+    \vspace*{0pt}
+    {\includegraphics[width=11.6cm]{figures/cover-amgm.pdf}\par}%
+    \vspace{0.92cm}
     {\headingfont\bfseries\fontsize{32}{36}\selectfont\color{indigo}%主标题
       \addfontfeatures{LetterSpace=1.0}#1\par}
     \vspace{0.55cm}

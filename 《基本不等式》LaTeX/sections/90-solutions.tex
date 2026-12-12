@@ -1,32 +1,34 @@
 % ===========================================================================
 %  第二部分 · 参考答案与详细解析（题 1–17，四段式，与题目区一一对应）
 % ===========================================================================
+\phantomsection
+\addcontentsline{toc}{section}{题 1--17 详细解析}
 \section*{第二部分\quad 参考答案与详细解析}
 
 \begin{strand}
-每题按「怎么想 → 解 → 检验 → 方法小结」展开。先看「怎么想」核对思路方向，再看解答核对细节。
+每题按「怎么想 $\to$ 解 $\to$ 检验 $\to$ 方法小结」展开。先看「怎么想」核对思路方向，再看解答核对细节。
 \end{strand}
 
 \begin{solution}{题 1 · 解析（作差与公式的选择）}
-\think (1) 是「互倒之和」的标准形式。(2) 的关键在 $a$ 可取负值：基本不等式的正数前提不满足，应退回作差配方。(3) 换成 2 后，配方所得的常数项还剩多少？
+\think (1) 看两个分式的积。(2)(3) 对所有实数都要作比较，先作差配方，看看平方项之外还剩多少。
 
-\solve (1) 因为 $a,b>0$，所以 $\dfrac ab>0,\ \dfrac ba>0$，且 $\dfrac ab\cdot\dfrac ba=1$ 为定值。由基本不等式
+\solve (1) 因为 $a,b>0$，所以 $\dfrac ab,\dfrac ba$ 都为正，且积为 1。由基本不等式，
 \[
-\frac ab+\frac ba\ge 2\sqrt{\frac ab\cdot\frac ba}=2,
+\frac ab+\frac ba\ge 2\sqrt{\frac ab\cdot\frac ba}=2.
 \]
-当且仅当 $\dfrac ab=\dfrac ba$，即 $a=b$ 时取等号。故 $\dfrac ab+\dfrac ba\ge 2$（$a=b$ 时相等）。
+当且仅当 $\dfrac ab=\dfrac ba$，即 $a=b$ 时取等。
 
-(2) 作差：$a^2+3-3a=\left(a-\dfrac32\right)^2+\dfrac34\ge\dfrac34>0$，对一切实数 $a$ 成立。故 $a^2+3>3a$，且等号永远取不到。
+(2) $a^2+3-3a=\left(a-\dfrac32\right)^2+\dfrac34\ge\dfrac34>0$。所以 $a^2+3>3a$，差在 $a=\dfrac32$ 时最小，为 $\dfrac34$。
 
-(3) $a^2+2-2a=(a-1)^2\ge 0$，即 $a^2+2\ge 2a$，$a=1$ 时相等。常数换成 2 后恰好配成完全平方，「严格大于」变为「可以相等」。
+(3) $a^2+2-2a=(a-1)^2+1\ge1>0$。所以 $a^2+2>2a$，差在 $a=1$ 时最小，为 $1$。差的最小值从 $\dfrac34$ 增至 $1$，两次比较都不能取等。
 
-\checkup (2) 取 $a=\dfrac32$（差的最小值点）：左边 $=\dfrac{21}4$，右边 $=\dfrac{18}4$，差为 $\dfrac34$，与配方结果一致。(3) 取 $a=1$：两边均为 3。
+\checkup (2) 取 $a=\dfrac32$，差为 $\dfrac{21}4-\dfrac{18}4=\dfrac34$。(3) 取 $a=1$，左边为 3，右边为 2，差为 1。
 
-\insight{变量可能取负时先作差配方；确认各项为正后才可使用基本不等式。配方后的常数项决定「严格大于」还是「可以相等」。}
+\insight{把差写成平方与常数的和。若平方能取到零，剩下的常数就是差的最小值。}
 \end{solution}
 
 \begin{solution}{题 2 · 解析（四数排序）}
-\think 先猜排序：$a$ 最小、$b$ 最大、两个平均数居中、算术平均在几何平均之上（引例已给出方向）。三个空隙逐段作差或提公因式。
+\think 把两个平均数插在 $a,b$ 之间，按相邻两数的大小逐段证明。
 
 \solve 设 $0<a<b$。
 
@@ -40,27 +42,21 @@
 
 \checkup 取 $a=1,b=9$：$1<3<5<9$，成立。
 
-\insight{两个平均数总被夹在原来两数之间。对照板块二的图：$\sqrt{ab}$（半弦）与 $\frac{a+b}2$（半径）都比整条直径短、比较短的一段长。}
+\insight{两个平均数都介于 $a$ 与 $b$ 之间。图中半弦和半径都比短段长、比长段短。}
 \end{solution}
 
 \begin{solution}{题 3 \starred\ · 解析（两步放缩）}
-\think 一次基本不等式不够：若直接写 $a^2+\dfrac2a\ge 2\sqrt{2a}$，右边含 $a$，不是常数（与题 13 D 同类错误）。改走两步，每一步都朝「消去平方、凑出互倒」进行。
+\think 直接放缩得 $a^2+\dfrac2a\ge 2\sqrt{2a}$，右边随 $a$ 变化。怎样把 $a^2$ 换成一次项，和 $\dfrac2a$ 配成积固定的两项？
 
-\solve 因为 $a>0$：
-
-第一步：$a^2+1\ge 2a$（即 \starref{}），所以
+\solve 因为 $a>0$，先用 $a^2+1\ge2a$，再用 $a+1/a\ge2$，得
 \[
-a^2+\frac2a=(a^2+1)+\frac2a-1\ge 2a+\frac2a-1.
+a^2+\frac2a=(a^2+1)+\frac2a-1\ge 2\left(a+\frac1a\right)-1\ge 2\times2-1=3.
 \]
-第二步：$2a+\dfrac2a=2\left(a+\dfrac1a\right)\ge 2\cdot 2=4$。
-
-由传递性（0.1 旁注）：$a^2+\dfrac2a\ge 4-1=3$。
-
-取等条件核对：第一步要求 $a=1$，第二步要求 $a=\dfrac1a$ 即 $a=1$，两步一致。故 $a^2+\dfrac2a\ge 3$，当且仅当 $a=1$ 时取等号。
+第一步取等要求 $a=1$，第二步要求 $a=1/a$。两步当且仅当 $a=1$ 时同时取等。
 
 \checkup $a=1$：$1+2=3$；$a=2$：$4+1=5>3$。
 
-\insight{链式放缩中，各步取等条件必须在同一点成立。若取等点不同，合成的「$\ge$」仍然正确，但端点值取不到，得到的只是下界而非最值。}
+\insight{逐步放缩可以得到下界。要取到这个下界，必须让每一步都在同一个取值处取等。}
 \end{solution}
 
 \begin{solution}{题 4 · 解析（下界与上界）}
@@ -82,29 +78,30 @@ m=(a-2)+\frac{1}{a-2}+2\ge 2\sqrt{(a-2)\cdot\frac{1}{a-2}}+2=4,
 \end{solution}
 
 \begin{solution}{题 5 · 解析（半圆中的构造）}
-\think 两条预备定理各司其职：圆周角定理提供直角三角形，射影定理给出 $\sqrt{ab}$。最后一步只需「斜边不小于直角边」。
+\think 用直径所对的圆周角找到直角，再用斜边上的高表示几何平均数。比较长度时，先看 $E$ 与 $O$ 是否重合。
 
 \solve (1) $AB$ 为直径，$D$ 在圆上，由 0.3 圆周角定理，$\angle ADB=90^\circ$。于是 $\triangle ADB$ 是直角三角形，$DE$ 是斜边 $AB$ 上的高，垂足 $E$ 把斜边分成 $AE=a$、$EB=b$。由射影定理：
 \[
 DE^2=AE\cdot EB=ab,\qquad DE=\sqrt{ab}.
 \]
 
-(2) $DO$ 为半径，$DO=\dfrac{a+b}{2}$。在 $\mathrm{Rt}\triangle DEO$ 中（直角在 $E$），$DO$ 是斜边，$DE$ 是直角边，故
+(2) 半径 $DO=\dfrac{a+b}{2}$。若 $E\ne O$，则在直角三角形 $DEO$ 中，斜边 $DO$ 长于直角边 $DE$。若 $E=O$，则 $DE=DO$。合起来得
 \[
 DE\le DO,\qquad\text{即}\qquad \sqrt{ab}\le\frac{a+b}{2}.
 \]
 
-(3) 等号成立当且仅当三角形退化，即 $E$ 与 $O$ 重合。此时 $AE=EB$，$a=b$，$D$ 位于半圆最高点，$DE$ 即为一条半径。
+(3) 当且仅当 $E$ 与 $O$ 重合时取等。此时 $a=b$，$D$ 在半圆弧的中点。
 
 \checkup $a=1,b=9$：半径 5，$OE=4$，$DE=3$，$3^2+4^2=5^2$，且 $3<5$，与勾股定理及结论一致。
 
 \insight{半弦不过半径：一句话概括不等式本身与取等条件——半弦等于半径，当且仅当垂足与圆心重合。}
 
 \begin{remark*}
-延伸（不使用 0.3 的另一条路）：在过 $E$ 的垂线上取点 $D'$ 使 $ED'=\sqrt{ab}$，由勾股定理算得 $OD'^2=\left(\dfrac{b-a}{2}\right)^2+ab=\left(\dfrac{a+b}{2}\right)^2$，即 $OD'$ 等于半径，$D'$ 落在圆上，与 $D$ 为同一点。两条路线可互相印证。
+追问与另一种证法。若 $E\ne O$，由勾股定理得 $DE^2=DO^2-OE^2$。固定直径时半径不变，两个垂足到圆心的距离相等，所以两条半弦等长。再代入 $DO=\dfrac{a+b}{2}$ 和 $OE=\dfrac{|a-b|}{2}$，由平方差公式得 $DE^2=ab$。若 $E=O$，直接有 $DE=DO=a=b$。
 \end{remark*}
 \end{solution}
 
+\newpage
 \begin{solution}{题 6 · 解析（逐项放缩相乘）}
 \think 右边 $8x^3y^3=2\cdot 2\cdot 2\cdot x^3y^3$，提示三次基本不等式各出一个因子 2；三个括号分别对应 $x\cdot y$、$x^2\cdot y^2$、$x^3\cdot y^3$。
 
@@ -120,7 +117,7 @@ x+y\ge 2\sqrt{xy},\qquad x^2+y^2\ge 2\sqrt{x^2y^2}=2xy,\qquad x^3+y^3\ge 2\sqrt{
 
 \checkup $x=y=1$：左边 $=8$，右边 $=8$；$x=1,y=2$：左边 $=3\cdot5\cdot9=135$，右边 $=64$，不等式成立。
 
-\insight{正数不等式可同向相乘，取等条件必须全体一致。右边为 $2^k\times$ 单项式时，可先考虑 $k$ 次基本不等式相乘。}
+\insight{同向相乘后，逐一检查各步能否同时取等。右边出现 $2^k$ 与单项式的积时，可考虑将 $k$ 个基本不等式相乘。}
 \end{solution}
 
 \begin{solution}{题 7 \starred\ · 解析（用条件替换 1）}
@@ -149,11 +146,11 @@ y=4x+\frac{12}{x}\ge 2\sqrt{4x\cdot\frac{12}{x}}=2\sqrt{48}=8\sqrt3,
 
 \checkup $x=\sqrt3$：$y=4\sqrt3+4\sqrt3=8\sqrt3$；$x=1$：$y=16>8\sqrt3\approx 13.86$。
 
-\insight{积为定值 $P$ 时，和的最小值为 $2\sqrt{P}$，结果常含根号。报最小值必须同时给出取到最小值的位置。}
+\insight{两正项的积为定值 $P$，和至少为 $2\sqrt P$。两项能在原条件下相等时，才取到这个最小值。}
 \end{solution}
-
+\newpage
 \begin{solution}{题 9 · 解析（负变量先转正）}
-\think $x<0$ 时两项均为负，不满足「一正」。对 $-x>0$、$-\dfrac{1}{2x}>0$ 使用基本不等式，再把符号还原；不等号方向随之反转，最小值问题变为最大值问题。
+\think 两项都为负。先对它们的相反数求和的下界，再乘以 $-1$，就能得到原来两项之和的上界。
 
 \solve $x<0$ 时，$-x>0$，$-\dfrac{1}{2x}>0$，且积 $(-x)\left(-\dfrac{1}{2x}\right)=\dfrac12$ 为定值：
 \[
@@ -165,7 +162,7 @@ y=4x+\frac{12}{x}\ge 2\sqrt{4x\cdot\frac{12}{x}}=2\sqrt{48}=8\sqrt3,
 
 \checkup $x=-\dfrac{\sqrt2}2$：$x+\dfrac1{2x}=-\sqrt2$，$y=-\sqrt2-2$，与结论一致。
 
-\insight{负区间求最值：先取相反数转正，用完基本不等式再把不等号方向还原。与题 8 相比只多一步转正。}
+\insight{先转正，再还原。乘以负数时别忘了改变不等号的方向。}
 \end{solution}
 
 \begin{solution}{题 10 · 解析（配凑定值）}
@@ -185,7 +182,7 @@ y=\frac{x^2}{x-1}=(x-1)+\frac{1}{x-1}+2\ge 2+2=4,
 
 \checkup (1) $x=2$：$y=3$。(2) $x=2$：$y=4$；$x=3$：$y=4.5>4$。
 
-\insight{分母确定后，把式子改写为「分母 + 分母的倒数 + 常数」。配凑不改变函数本身，只改变观察角度。（(1) 是题 8 经变量平移得到的变形，参见拓展 C。）}
+\insight{令 $t=x-1>0$，两式分别为 $t+1/t+1$ 和 $t+1/t+2$。与题 8 一样，关键是找到乘积固定的两项。}
 \end{solution}
 
 \begin{solution}{题 11 \starred\ · 解析（取倒数）}
@@ -219,11 +216,11 @@ y=x(1-2x)=\frac12\cdot 2x(1-2x)\le\frac12\left(\frac{2x+(1-2x)}{2}\right)^2=\fra
 
 \checkup (1) $x=\dfrac12$：$y=\dfrac14$。(2) $x=\dfrac14$：$y=\dfrac14\cdot\dfrac12=\dfrac18$。
 
-\insight{和为定值 $S$ 时积的最大值为 $\frac{S^2}{4}$；和不是定值时先配系数凑成定值，配完在外面除回去。几何解释：周长一定的矩形中，正方形面积最大。}
+\insight{两正项的和为 $S$，积至多为 $S^2/4$，能相等时才取到。若和不固定，可先配系数，再把多乘的因数除掉。}
 \end{solution}
 
 \begin{solution}{题 13 · 解析（等号成立条件辨析）}
-\think 四个说法都围绕「三相等」。A、B 换元后检查等号点是否可达；C 只断言不等式恒成立，不要求右边是定值；D 把「等号条件成立处的函数值」当成了「最小值」，而右边 $2\sqrt x$ 不是定值，推理不成立。
+\think A、B 要检查等号能否取到。C、D 要分清两件事：右边能不能随 $x$ 变化？在某一点取等，能否说明其他地方都比它大？
 
 \solve A（真）。设 $t=\sqrt{x^2+1}\ge 1$，$y=t+\dfrac4t\ge 2\sqrt4=4$，等号要求 $t=2$，即 $x^2+1=4$，$x=\pm\sqrt3$，可以取到。最小值确为 4。
 
@@ -235,21 +232,28 @@ D（假）。$x=1$ 时 $y=2$ 只是一个函数值。$2\sqrt x$ 不是定值，�
 
 \checkup A：$x=\sqrt3$ 时 $t=2$，$y=4$。D 的反例已代入验证。
 
-\insight{「$\ge$」的右边是定值、且等号可以取到，二者齐备才能宣布最值。C 与 D 的对照说明：同一个不等式，「恒成立」为真而「最小值」为假，二者不可混同。}
+\insight{证明最小值要给出常数下界和取到它的条件。C 中的不等式成立，D 中的最小值判断仍可能出错。}
+
+\textbf{追问}\quad 若把 A、B 中的 $\sqrt{x^2+1}$ 都换成 $\sqrt{x^2+9}$，结论怎样变？令 $t=\sqrt{x^2+9}\ge3$，仍有 $t+4/t\ge4$，但 $t=2$ 取不到，所以 B 真、A 假。事实上
+\[
+t+\frac4t-\frac{13}3=\frac{(t-3)(3t-4)}{3t}\ge0,
+\]
+当 $t=3$ 即 $x=0$ 时取等，最小值为 $\dfrac{13}3$。
 \end{solution}
 
+\newpage
 \begin{solution}{题 14 · 解析（「1」的代换）}
 \think 四小问是同一方法的四种形态：(1)(2) 直接乘 1 展开；(3) 是 (2) 的变量替换形式；(4) 先设新变量，再乘新的定值和。
 
 \solve $a,b>0,\ a+b=1$。
 
-(1) $\dfrac1a+\dfrac1b=\left(\dfrac1a+\dfrac1b\right)(a+b)=2+\dfrac ba+\dfrac ab\ge 2+2=4$，当且仅当 $a=b=\dfrac12$ 取等。最小值 $4$。
+(1) 因为 $a+b=1$，乘以 $a+b$ 不改变原式的值。故 $\dfrac1a+\dfrac1b=\left(\dfrac1a+\dfrac1b\right)(a+b)=2+\dfrac ba+\dfrac ab\ge4$，当且仅当 $a=b=\dfrac12$ 时取等。最小值为 $4$。
 
 (2) $\dfrac1a+\dfrac2b=\left(\dfrac1a+\dfrac2b\right)(a+b)=1+2+\dfrac ba+\dfrac{2a}{b}\ge 3+2\sqrt{\dfrac ba\cdot\dfrac{2a}b}=3+2\sqrt2$，当且仅当 $\dfrac ba=\dfrac{2a}b$，即 $b=\sqrt2 a$，配合 $a+b=1$ 得 $a=\sqrt2-1,\ b=2-\sqrt2$（均为正）。最小值 $3+2\sqrt2$。
 
-(3) 令 $b=1-a\in(0,1)$，则 $\dfrac1a+\dfrac{2}{1-a}=\dfrac1a+\dfrac2b$ 且 $a+b=1$，与 (2) 相同。最小值 $3+2\sqrt2$。
+(3) 令 $b=1-a\in(0,1)$，即得 (2) 中的式子。最小值为 $3+2\sqrt2$，在 $a=\sqrt2-1$ 时取到。
 
-(4) 令 $u=a+1,\ v=b+1$，则 $u,v>0$ 且 $u+v=3$：
+(4) 令 $u=a+1,\ v=b+1$，则 $u,v>1$ 且 $u+v=3$。于是
 \[
 \frac1u+\frac1v=\frac13\left(\frac1u+\frac1v\right)(u+v)=\frac13\left(2+\frac vu+\frac uv\right)\ge\frac13(2+2)=\frac43,
 \]
@@ -257,33 +261,34 @@ D（假）。$x=1$ 时 $y=2$ 只是一个函数值。$2\sqrt x$ 不是定值，�
 
 \checkup (2) $a=\sqrt2-1$：$\dfrac1a=\sqrt2+1$，$\dfrac2b=\dfrac{2}{2-\sqrt2}=2+\sqrt2$，两项之和 $3+2\sqrt2$。(4) $a=b=\dfrac12$：$\dfrac{1}{3/2}\times2=\dfrac43$。
 
-\insight{条件和为定值 $S$、目标为倒数和时，乘上 $\frac{\text{和}}{S}$ 这个「1」，常数项保留、互倒对用基本不等式。常见的两种伪装是变量平移（(3)）与整体换元（(4)），先找出定值和即可还原。}
+\insight{和为定值 $S$ 时，乘以「和除以 $S$」。展开后保留常数，找乘积固定的两个正项。(3) 用 $b=1-a$ 消元，(4) 将两变量分别加 1。}
 \end{solution}
 
 \begin{solution}{题 15 \starred\ · 解析（和与积的互化）}
-\think 条件 $ab=a+b+3$ 中和与积相互纠缠，都不是定值。方法是把其中一个换成另一个：求 $ab$ 时用 $a+b\ge 2\sqrt{ab}$ 消去 $a+b$；求 $a+b$ 时用 $ab\le\left(\frac{a+b}2\right)^2$ 消去 $ab$，各得一个单变量的二次不等式。
+\think 设 $s=a+b$，则 $ab=s+3$。只要求出 $s$ 的全部取值，积的范围也就确定了。若已知两数的和，再求出它们的差，便可还原这两个数。
 
-\solve 求 $ab$：由 $a+b\ge 2\sqrt{ab}$，得 $ab=a+b+3\ge 2\sqrt{ab}+3$。设 $t=\sqrt{ab}>0$：
+\solve 由 $a,b>0$ 知 $s>0$，又
 \[
-t^2-2t-3\ge 0\ \Longrightarrow\ (t-3)(t+1)\ge 0.
+0\le(a-b)^2=(a+b)^2-4ab=s^2-4(s+3)=(s-6)(s+2).
 \]
-因为 $t>0$，因式 $t+1$ 恒正，故必有 $t-3\ge 0$，即 $t\ge 3$，$ab=t^2\ge 9$。
+因为 $s+2>0$，所以 $s\ge6$。
 
-求 $a+b$：由 $ab\le\left(\dfrac{a+b}2\right)^2$，设 $s=a+b>0$：
+反过来，\textbf{任取} $s\ge6$，令 $d=\sqrt{(s-6)(s+2)}$。由 $s^2-d^2=4(s+3)>0$ 得 $0\le d<s$。取
 \[
-s+3\le\frac{s^2}{4}\ \Longrightarrow\ s^2-4s-12\ge 0\ \Longrightarrow\ (s-6)(s+2)\ge 0,
+a=\frac{s+d}{2},\qquad b=\frac{s-d}{2}.
 \]
-同理 $s+2>0$ 恒正，故 $s\ge 6$。
+则 $a,b$ 均为正，且 $a+b=s$，$ab=\dfrac{s^2-d^2}{4}=s+3$，满足原条件。
 
-端点检验：$a=b=3$ 时 $ab=9$，$a+b+3=9$，条件满足，两个端点同时取到。故 $ab\ge 9$，$a+b\ge 6$（$a=b=3$ 时取等）。
+所以 $ab\in[9,+\infty)$，$a+b\in[6,+\infty)$。两者都在 $a=b=3$ 时取到左端点。
 
-\checkup 另取满足条件的 $a=5$：$5b=5+b+3$ 得 $b=2$，此时 $ab=10\ge 9$，$a+b=7\ge 6$。
+\checkup 取 $s=7$，得 $d=3$，还原出 $a=5,\ b=2$，确有 $ab=10=a+b+3$。
 
-\insight{和与积纠缠时，用基本不等式把双变量压成单变量，因式分解解二次不等式（恒正的因式直接约去）。端点必须回代检验能否取到，这是「三相等」在此类问题中的形式。}
+\insight{求范围要说明两件事：范围外的值都不可能，范围内的每一个值都能取到。}
 \end{solution}
 
+\newpage
 \begin{solution}{题 16 · 解析（乘「1」法）}
-\think 条件 $\dfrac1x+\dfrac9y=1$ 本身就是「1」。用 $x+y$ 乘它，展开后常数与互倒对分别处理。与题 14 对照：一处「和为 1」乘给倒数和，一处「倒数和为 1」乘给和，方向相反、方法相同。
+\think 题 14 用定值和乘倒数和。本题已知带系数的倒数和等于 1，把它乘到 $x+y$ 上，看展开后哪两项的积固定。
 
 \solve $x,y>0$：
 \[
@@ -293,17 +298,17 @@ x+y=(x+y)\left(\frac1x+\frac9y\right)=1+9+\frac yx+\frac{9x}{y}\ge 10+2\sqrt{\fr
 
 \checkup $x=4,y=12$：条件 $\dfrac14+\dfrac34=1$ 成立，$x+y=16$。
 
-\insight{条件即「1」时直接乘。展开后的固定流程：常数打底、互倒对给出 $2\sqrt{\cdot}$、取等条件回代条件解出具体位置，三步缺一不可。}
+\insight{展开后，$y/x$ 与 $9x/y$ 的积为 9。令这两项相等，先求比例，再代回条件求具体取值。}
 \end{solution}
 
 \begin{solution}{题 17 \starred\starred\ · 解析（双换元）}
-\think 两个分母 $x+3y$、$x-y$ 都是 $x,y$ 的组合，配凑无从下手，于是设它们为新变量。换元后条件成为「和 $\le 4$」，不是等式；但目标为正、且随分母增大而减小，方向恰好相合。分离出 $\left(\dfrac2m+\dfrac1n\right)(m+n)$ 这一 0 次齐次部分（拓展 C 的视角），即可处理。
+\think 两个分母相加，恰为 $2(x+y)$，因而和不超过 4。借用题 14 的思路，把目标式乘以两分母之和，再除回来。
 
-\solve 设 $m=x+3y,\ n=x-y$。由 $x>y>0$ 得 $m>0,\ n>0$。反解：
+\solve 设 $m=x+3y,\ n=x-y$。由 $x>y>0$ 得 $m-n=4y>0,\ n>0$。反解得
 \[
 x=\frac{m+3n}{4},\qquad y=\frac{m-n}{4},\qquad x+y=\frac{m+n}{2}.
 \]
-条件 $x+y\le 2$ 即 $m+n\le 4$。于是
+因此原条件等价于 $m>n>0$ 且 $m+n\le4$。于是
 \[
 \frac{2}{x+3y}+\frac{1}{x-y}=\frac2m+\frac1n=\frac{\left(\frac2m+\frac1n\right)(m+n)}{m+n}\ \ge\ \frac{\left(\frac2m+\frac1n\right)(m+n)}{4},
 \]
@@ -317,11 +322,13 @@ x=\frac{m+3n}{4},\qquad y=\frac{m-n}{4},\qquad x+y=\frac{m+n}{2}.
 \[
 x=\frac{m+3n}{4}=2\sqrt2-1,\qquad y=\frac{m-n}{4}=3-2\sqrt2.
 \]
-验证范围：$x\approx1.83>y\approx0.17>0$，$x+y=2\le 2$，均满足。故最小值为 $\dfrac{3+2\sqrt2}{4}$。
+由 $m=\sqrt2\,n>n>0$ 得 $x-y=n>0$ 且 $y=(m-n)/4>0$，又 $x+y=(m+n)/2=2$。原条件全部满足，故最小值为 $\dfrac{3+2\sqrt2}{4}$。
 
 \checkup 代回原式：$x+3y=8-4\sqrt2$，$\dfrac{2}{8-4\sqrt2}=\dfrac{4+2\sqrt2}{8}$；$x-y=4\sqrt2-4$，$\dfrac{1}{4\sqrt2-4}=\dfrac{\sqrt2+1}{4}$。相加得 $\dfrac{6+4\sqrt2}{8}=\dfrac{3+2\sqrt2}{4}\approx1.457$，一致。
 
-\insight{分母是变量组合时，设分母为新变量。「和 $\le$ 定值」与「随分母增大而减小」的目标相配时同样可以取等，但等号出现在边界上，两处取等条件必须同时兑现。与题 16 对照：那里的「1」是现成的，这里的 $\frac{m+n}{4}\le 1$ 是自己构造的，并且带方向。}
+\insight{换元时保留原变量的全部限制。先求两分母的比例，再检查所需的比例与和能否同时实现。}
+
+\textbf{追问}\quad 若把目标改为 $\dfrac1m+\dfrac2n$，同样的下界还能取到吗？此时取等要求 $\dfrac nm=\dfrac{2m}n$，即 $n=\sqrt2\,m$，与 $m>n$ 矛盾。因此这个下界取不到。
 \end{solution}
 
 \clearpage

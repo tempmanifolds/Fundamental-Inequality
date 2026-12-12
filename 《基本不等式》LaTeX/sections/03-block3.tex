@@ -4,7 +4,7 @@
 \section{用基本不等式证明不等式}
 
 \begin{strand}
-\keyword{本板块主线}：把待证不等式拆成若干基本不等式，逐项放缩；各项取等条件必须能同时成立。
+\keyword{本板块主线}：先逐项放缩，再合并不等式。要判断等号能否取到，就检查各步取等条件能否同时满足。
 \end{strand}
 
 \block{知识精讲：逐项放缩}
@@ -12,21 +12,27 @@
 证明「整体 $\ge$ 整体」的常用步骤：
 \begin{enumerate}
   \item \textbf{拆}：把左边拆成若干个可以使用「和 $\ge$ 两倍根号积」的部分；
-  \item \textbf{乘或加}：各部分的不等式同向相乘（\textbf{均为正数才可相乘}）或相加；
-  \item \textbf{对齐取等条件}：每一部分取等号的条件必须能同时成立，否则合成后的等号取不到，只能写严格不等号。本讲把这一步称为「\keyword{会师}」。
+  \item \textbf{合并}。同向不等式可以相加。若 $A\ge B\ge0$ 且 $C\ge D\ge0$，还可相乘得 $AC\ge BD$。
+  \item \textbf{检查等号}。同向相加或将两边均为正的不等式同向相乘时，最后取等要求各步在同一组变量下都取等。若能证明各步无法同时取等，原不等式仍然成立，还可以进一步写成严格不等式。
 \end{enumerate}
 
 模板例：$x,y>0$，证 $(x+y)\left(\dfrac1x+\dfrac1y\right)\ge 4$。
 
 拆：$x+y\ge 2\sqrt{xy}$，$\dfrac1x+\dfrac1y\ge 2\sqrt{\dfrac{1}{xy}}$；两式两边均为正，相乘得左边 $\ge 4$。取等条件都是 $x=y$，可同时成立。%
-\sidenote{若改证 $(x+y)\left(\frac1x+\frac4y\right)\ge 9$，两部分的取等条件一个是 $x=y$、一个是 $y=2x$，无法同时成立，此路不通；应先展开、再对剩余项用基本不等式。见课后练习 4。}
+
+\textbf{把系数 1 换成 4 会怎样？}仍设 $x,y>0$。沿用上面的方法，有
+\[
+(x+y)\left(\frac1x+\frac4y\right)\ge 2\sqrt{xy}\cdot\frac4{\sqrt{xy}}=8.
+\]
+第一个括号取等要求 $x=y$，第二个括号取等要求 $\dfrac1x=\dfrac4y$，即 $y=4x$。两个条件无法同时满足，所以原式严格大于 8。仅凭这一点，能确定最小值吗？请在练习 4 中换一种方法试试。%
+\sidenote{若允许零因子，$2>1$ 与 $0=0$ 相乘会得到什么？}
 
 \begin{problem}{题 6 （逐项放缩相乘）}
 已知 $x,y>0$，求证：
 \[
 (x+y)(x^2+y^2)(x^3+y^3)\ge 8x^3y^3.
 \]
-\hint{右边 $8=2\times2\times2$，提示左边三个括号各用一次基本不等式。三处等号条件是否一致？}
+\hint{右边 $8=2\times2\times2$。左边三个括号能分别给出一个因子 2 吗？三处能否同时取等？}
 \end{problem}
 
 \begin{problem}{题 7 \starred（用条件替换 1）}
