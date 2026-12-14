@@ -2,7 +2,9 @@
 %  拓展阅读（选读）· 拓展 A–D
 %  可在 main.tex 注释掉本文件的 \input 整节隐藏。
 % ===========================================================================
-\section{拓展阅读（选读）}
+\phantomsection
+\addcontentsline{toc}{section}{拓展阅读（选读）}
+\section*{拓展阅读（选读）}
 
 \phantomsection
 \addcontentsline{toc}{subsection}{拓展 A　平均数链}
@@ -13,15 +15,15 @@
 \begin{center}
 \begin{tabularx}{\linewidth}{@{}l l l L@{}}
 \toprule
-\multicolumn{1}{l}{\color{indigo}名称} &
+\multicolumn{1}{@{}l}{\color{indigo}名称} &
 \multicolumn{1}{l}{\color{indigo}记号} &
 \multicolumn{1}{l}{\color{indigo}表达式} &
 \multicolumn{1}{l}{\color{indigo}常见场景} \\
 \midrule
-调和平均 & $H$ & $\dfrac{2}{\frac1a+\frac1b}=\dfrac{2ab}{a+b}$ & 等路程往返的平均速率 \\
-几何平均 & $G$ & $\sqrt{ab}$ & 折扣倍数、各期增长倍数 \\
-算术平均 & $A$ & $\dfrac{a+b}{2}$ & 通常所说的「平均」 \\
-平方平均 & $Q$ & $\sqrt{\dfrac{a^2+b^2}{2}}$ & 物理中的方均根 \\
+调和平均 & $H$ & $\dfrac{2}{\frac1a+\frac1b}=\dfrac{2ab}{a+b}$ & 等路程往返的平均速率 \\\addlinespace[6pt]
+几何平均 & $G$ & $\sqrt{ab}$ & 折扣倍数、各期增长倍数 \\\addlinespace[4pt]
+算术平均 & $A$ & $\dfrac{a+b}{2}$ & 通常所说的「平均」 \\\addlinespace[5.5pt]
+平方平均 & $Q$ & $\sqrt{\dfrac{a^2+b^2}{2}}$ & 物理中的方均根 \\\addlinespace[3pt]
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -31,55 +33,64 @@
 H\le G\le A\le Q,\quad\text{每个等号都当且仅当 } a=b.
 \]
 
-\textbf{一图四平均。}（书 1.2.3）若 $a=b$，四个平均数由定义都等于 $a$。以下设 $a\ne b$。在直径 $BC$ 上取点 $D$，使 $BD=a,\ DC=b$。过 $D$ 作 $BC$ 的垂线交半圆于 $A$，取弧中点 $E$。连接 $AO,DE,OE$，过 $D$ 作 $DF\perp AO$ 于 $F$。由题 5，$AD=\sqrt{ab}$，半径 $OE=OA=\dfrac{a+b}2$。
+\textbf{一图四平均。}若 $a=b$，四个平均数由定义都等于 $a$。以下设 $a\ne b$。沿用第二章题 5 的半圆底图：在直径 $AB$ 上取点 $E$，使 $AE=a,\ EB=b$，圆心为 $O$；过 $E$ 作 $AB$ 的垂线交半圆于 $D$，取半圆弧中点 $M$；连接 $DO,EM,OM$，再过 $E$ 作 $EF\perp DO$ 于 $F$。由题 5，$DE=\sqrt{ab}=G$，半径 $DO=OM=\dfrac{a+b}2=A$。
 
 \begin{center}
-\begin{tikzpicture}[scale=1.05, line cap=round]
-  \coordinate (B) at (0,0);
-  \coordinate (C) at (5,0);
+\begin{tikzpicture}[scale=1.12, line cap=round]
+  % 半圆：直径 AB，AE=a=1.2, EB=b=3.8，半径 r=2.5（与题 5 同底图）
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5,0);
   \coordinate (O) at (2.5,0);
-  \coordinate (D) at (1.4,0);
-  \coordinate (A) at (1.4,2.2449);
-  \coordinate (E) at (2.5,2.5);
-  \coordinate (F) at (2.2870,0.4347);
-  \draw[inkiron] (B) -- (C);
-  \draw[inkiron] (C) arc (0:180:2.5);
-  \draw[selvage] (A) -- (O);
-  \draw[weld, very thick] (A) -- (F);
-  \draw[madder, very thick] (D) -- (A);
-  \draw[indigo, very thick] (O) -- (E);
-  \draw[selvage, very thick] (D) -- (E);
-  \draw[inkiron, thin] (D) -- (F);
-  \coordinate (U) at ($(F)!0.16cm!(A)$);
-  \coordinate (V) at ($(F)!0.16cm!(D)$);
+  \coordinate (E) at (1.2,0);
+  \coordinate (D) at (1.2,2.1354); % sqrt(1.2*3.8)=sqrt(4.56)
+  \coordinate (M) at (2.5,2.5);
+  \coordinate (F) at (2.1485,0.5774);
+  \draw[inkiron] (A) -- (B);
+  \draw[inkiron] (B) arc (0:180:2.5);
+  % 半径 DO 剩余段 FO 用细灰虚线，使 DF=H 与整条半径 DO=A 视觉清晰区分
+  \draw[selvage, dashed] (F) -- (O);
+  % 四条平均数线段：颜色 + 线型 + 直接字母标注，保证黑白复印也可清晰辨识
+  \draw[weld, very thick] (D) -- (F) node[pos=0.45, below left=0pt, inner sep=1.5pt, weld!80!inkiron]{\small $H$};
+  \draw[madder, very thick] (E) -- (D) node[midway, left=1pt, madder]{\small $G$};
+  \draw[indigo, very thick] (O) -- (M) node[midway, right=2pt, indigo]{\small $A$};
+  \draw[inkiron!80!black, very thick, densely dashed] (E) -- (M) node[pos=0.78, left=2pt, inkiron]{\small $Q$};
+  \draw[inkiron, thin] (E) -- (F);
+  % 三处直角记号：垂足 E（画在空旷左侧）、圆心 O、垂足 F
+  \draw[inkiron, thin] (1.2,0.16) -- (1.04,0.16) -- (1.04,0);
+  \draw[inkiron, thin] (2.5,0.16) -- (2.66,0.16) -- (2.66,0);
+  \coordinate (U) at ($(F)!0.15cm!(D)$);
+  \coordinate (V) at ($(F)!0.15cm!(E)$);
   \draw[inkiron, thin] (U) -- ($(U)+(V)-(F)$) -- (V);
-  \foreach \p/\n/\where in {B/B/below, C/C/below, D/D/below, O/O/below, A/A/above, E/E/above}{
+  % 顶点与标注
+  \foreach \p/\n/\where in {A/A/below, B/B/below, E/E/below, O/O/below, D/D/above, M/M/above}{
     \fill[inkiron] (\p) circle (1.3pt);
     \node[\where, inkiron] at (\p) {\small $\n$};
   }
   \fill[inkiron] (F) circle (1.3pt);
-  \draw[inkiron, thin] (F) -- ++(0.55,0.34) -- ++(0.17,0) node[right, inner sep=1pt]{\small $F$};
-  \draw[weld, |-|] (0,-0.55) -- node[below, weld]{\small $a$} (1.4,-0.55);
-  \draw[weld, |-|] (1.4,-0.55) -- node[below, weld]{\small $b$} (5,-0.55);
+  \node[above right=0.5pt, inner sep=1pt, inkiron] at (F) {\small $F$};
+  \draw[weld, |-|] (0,-0.68) -- node[below, weld]{\small $a$} (1.2,-0.68);
+  \draw[weld, |-|] (1.2,-0.68) -- node[below, weld]{\small $b$} (5,-0.68);
 \end{tikzpicture}
+\par\vspace{2pt}
+{\strandfont\footnotesize\color{selvage}图中：$DF=H$（调和）、$DE=G$（几何）、$OM=DO=A$（算术）、$EM=Q$（平方）。}
 \end{center}
 
-先求 $AF$。因 $\angle AFD=\angle ADO=90^\circ$，且 $\angle FAD=\angle DAO$，所以 $\triangle AFD\sim\triangle ADO$。由对应边成比例得
+先求 $DF$。在 $\mathrm{Rt}\triangle DEO$（直角在 $E$）中，$EF\perp DO$，故 $\angle DFE=\angle DEO=90^\circ$ 且 $\angle FDE=\angle EDO$，于是 $\triangle DFE\sim\triangle DEO$。由对应边成比例（也可直接由 0.3 射影定理的勾股推论 $DE^2=DF\cdot DO$）得
 \[
-\frac{AF}{AD}=\frac{AD}{AO},\qquad AF=\frac{AD^2}{AO}=\frac{2ab}{a+b}=H.
+\frac{DF}{DE}=\frac{DE}{DO},\qquad DF=\frac{DE^2}{DO}=\frac{2ab}{a+b}=H.
 \]
-再在 $\mathrm{Rt}\triangle DOE$（直角在 $O$）中用勾股定理：
+再在 $\mathrm{Rt}\triangle EOM$（直角在 $O$）中，由 $OE=\dfrac{|b-a|}{2}$ 用勾股定理：
 \[
-DE=\sqrt{OD^2+OE^2}=\sqrt{\left(\frac{b-a}{2}\right)^2+\left(\frac{a+b}{2}\right)^2}=\sqrt{\frac{a^2+b^2}{2}}=Q.
+EM=\sqrt{OE^2+OM^2}=\sqrt{\left(\frac{b-a}{2}\right)^2+\left(\frac{a+b}{2}\right)^2}=\sqrt{\frac{a^2+b^2}{2}}=Q.
 \]
-依次在直角三角形 $DOE,ADO,AFD$ 中比较斜边与直角边，得到
+依次在直角三角形 $EOM,DEO,DFE$ 中比较斜边与直角边，得到
 \[
 \begin{array}{ccccccc}
-DE & > & OE=OA & > & AD & > & AF\\
+EM & > & OM=DO & > & DE & > & DF\\
 Q  &   & A     &   & G  &   & H
 \end{array}
 \]
-若 $D$ 移到圆心，$A$ 与 $E$ 重合，$F$ 与 $O$ 重合，四条线段重合，恰对应 $a=b$。
+若 $E$ 移到圆心 $O$，$D$ 与 $M$ 重合，$F$ 与 $O$ 重合，四条线段重合，恰对应 $a=b$。
 
 \textbf{代数复核。}对 $\dfrac1a,\dfrac1b$ 用基本不等式后取倒数，可得 $H\le G$。中间的 $G\le A$ 已证。请用 \starref{} 证明 $A^2\le Q^2$，再说明为什么能开方。
 
@@ -105,13 +116,13 @@ m_1+m_2=10\left(\frac{l_1}{l_2}+\frac{l_2}{l_1}\right)\ge 20,
 
 \phantomsection
 \addcontentsline{toc}{subsection}{拓展 B　用一个函数统一四个平均数}
-\subsection*{拓展 B　用一个函数统一四个平均数 \starred\starred}
+\subsection*{拓展 B　用一个函数统一四个平均数\enspace\starred\starred}
 
-若 $a=b$，则 $H=G=A=Q=a$。下设 $0<a<b$，考察
+若 $a=b$，则 $H=G=A=Q=a$。下设 $0<a<b$，考察随 $x$ 变化的函数 $f(x)$（把代入某个值如 $x=H$ 所得的函数值记作 $f(H)$）：
 \[
 f(x)=\frac{b-x}{x-a}=-1+\frac{b-a}{x-a}\quad(x>a).
 \]
-因为 $b-a>0$，$x$ 增大时 $\dfrac{b-a}{x-a}$ 减小，所以 $f$ 严格递减。由 $H-a=\dfrac{a(b-a)}{a+b}>0$，以及 $G^2>a^2,\ A>a,\ Q^2>a^2$，四个平均数都大于 $a$，可逐一代入。
+因为 $b-a>0$，$x$ 增大时 $\dfrac{b-a}{x-a}$ 减小，所以函数 $f(x)$ 严格递减。由 $H-a=\dfrac{a(b-a)}{a+b}>0$，以及 $G^2>a^2,\ A>a,\ Q^2>a^2$，四个平均数都大于 $a$，可逐一代入。代入后分别将分子、分母同乘 $(a+b)$ 或提公因式约去 $(\sqrt{b}-\sqrt{a})$，化简得
 \[
 f(H)=\frac ba,\qquad f(G)=\sqrt{\frac ba},\qquad f(A)=1.
 \]
@@ -167,9 +178,9 @@ f(Q)=\frac{b-Q}{Q-a}=\frac{Q+a}{b+Q}<1.
 \addcontentsline{toc}{subsection}{拓展 D　对称性：可以用来猜，不能用来证}
 \subsection*{拓展 D　对称性：可以用来猜，不能用来证}
 
-\textbf{对称能告诉我们什么？}按顺序把 $x,y,z$ 换成 $y,z,x$ 后仍不变的式子，称为轮换对称式。对于两个变量，轮换就是交换 $x,y$。交换后，若条件和目标式都不变，那么每个最优点 $(x,y)$ 都对应着同样能取到最值的点 $(y,x)$。如果最优点唯一，交换前后必为同一点，因而 $x=y$。还不知道是否唯一时，可以先猜，再证明。
+\textbf{对称能告诉我们什么？}按顺序把 $x,y,z$ 换成 $y,z,x$ 后仍不变的式子，称为轮换对称式（例如题 7 中的 $a^2+b^2+c^2\ge ab+bc+ca$）。对于两个变量，轮换就是交换 $x,y$。交换后，若条件和目标式都不变，那么每个最优点 $(x,y)$ 都对应着同样能取到最值的点 $(y,x)$。如果最优点唯一，交换前后必为同一点，因而 $x=y$。还不知道是否唯一时，可以先猜，再证明。
 
-\textbf{先猜取等点，再用两种方法证明。}实数 $x,y$ 满足 $x^2+y^2+xy=1$，求 $x+y$ 的最大值。（书例 1.3-1）
+\textbf{先猜取等点，再用两种方法证明。}实数 $x,y$ 满足 $x^2+y^2+xy=1$，求 $x+y$ 的最大值。
 
 \textbf{猜测。}令 $x=y$，得 $3x^2=1$，即 $x=y=\pm\dfrac1{\sqrt3}$。两个候选和为 $\pm\dfrac{2\sqrt3}{3}$。较大的那个能否成为所有可行值的上界？
 
@@ -177,19 +188,19 @@ f(Q)=\frac{b-Q}{Q-a}=\frac{Q+a}{b+Q}<1.
 \[
 4=4(x^2+y^2+xy)=3(x+y)^2+(x-y)^2\ge3(x+y)^2.
 \]
-故 $x+y\le\dfrac{2\sqrt3}{3}$。取 $x=y=\dfrac1{\sqrt3}$ 满足原条件，和恰好达到上界，最大值为 $\dfrac{2\sqrt3}{3}$。
+即 $(x+y)^2\le\dfrac43$，开方得 $-\dfrac{2\sqrt3}{3}\le x+y\le\dfrac{2\sqrt3}{3}$。取 $x=y=\dfrac1{\sqrt3}$ 满足原条件，和恰好达到上界，最大值为 $\dfrac{2\sqrt3}{3}$（类似地，取 $x=y=-\dfrac1{\sqrt3}$ 时取得最小值 $-\dfrac{2\sqrt3}{3}$，恰好印证了上面的对称猜测）。
 
 \textbf{证法二（判别式法，选读）。}设 $k=x+y$，代入 $x=k-y$，得 $y^2-ky+k^2-1=0$。一元二次方程有实根时，判别式非负（初三知识），所以
 \[
-\Delta=k^2-4(k^2-1)\ge0,\qquad k^2\le\frac43.
+\Delta=k^2-4(k^2-1)\ge0,\qquad k^2\le\frac43,\qquad\text{即}\quad -\frac{2\sqrt3}{3}\le k\le\frac{2\sqrt3}{3}.
 \]
 当 $k=\dfrac{2\sqrt3}{3}$ 时，解得 $x=y=\dfrac1{\sqrt3}$，代回成立。
 
 \textbf{对照练习 11。}把中间项 $+xy$ 改成 $-xy$，就有 $4(x^2+y^2-xy)=(x+y)^2+3(x-y)^2$。两个平方项的系数正好交换。
 
-\textbf{同型题。}若 $4x^2+y^2+xy=1$，求 $2x+y$ 的最大值。（书例 1.2-5/1.3-3）
+\textbf{同型题。}若 $4x^2+y^2+xy=1$，求 $2x+y$ 的最大值。
 
-令 $u=2x,\ v=y$，则 $u^2+v^2+\tfrac12uv=1$。由 $8=5(u+v)^2+3(u-v)^2$，得 $u+v\le\dfrac{2\sqrt{10}}5$。取 $x=1/\sqrt{10},\ y=2/\sqrt{10}$ 时达到上界。
+令 $u=2x,\ v=y$，则 $u^2+v^2+\tfrac12uv=1$。由 $8=5(u+v)^2+3(u-v)^2\ge 5(u+v)^2$，得 $(u+v)^2\le\dfrac85$，即 $-\dfrac{2\sqrt{10}}{5}\le u+v\le\dfrac{2\sqrt{10}}{5}$。取 $x=\dfrac{1}{\sqrt{10}},\ y=\dfrac{2}{\sqrt{10}}$ 时达到上界。
 
 \textbf{对称猜测失效的例子。}$a,b>0$，$ab=1$，求 $\dfrac{1}{2a}+\dfrac{1}{2b}+\dfrac{8}{a+b}$ 的最小值。
 
@@ -203,8 +214,10 @@ f(Q)=\frac{b-Q}{Q-a}=\frac{Q+a}{b+Q}<1.
 \]
 最小值为 4。两组解恰好互换了位置。对称点 $a=b=1$ 对应 $t=2$，此时的函数值 5 反而更大。
 
+\textbf{回看练习 10。}条件 $x+3y=5xy$ 关于 $x$ 与 $3y$ 对称，但目标 $3x+4y$ 并不对称，因此绝不能直接猜 $x=3y$（真正的取等点是 $x=2y$）。只有当\textbf{条件和目标式同时对称}时，才值得先拿对称点来猜。
+
 \begin{strand}
-\keyword{对称性可以帮助猜测取等点。}求最值时，先证明对所有可行点都成立的界，再核实取等点满足全部原条件。用判别式法也要检查变量本身的限制，例如根式的值不能为负。
+\keyword{对称性可以帮助猜测取等点。}求最值时，先证明对所有可行点都成立的界，再核实取等点满足全部原条件。用判别式法也要检查原变量的范围限制：例如若给上题加上 $x,y>0$，判别式 $\Delta\ge0$ 只能保证方程有实根，不能保证解出的 $x,y$ 都是正数。
 \end{strand}
 
 \clearpage

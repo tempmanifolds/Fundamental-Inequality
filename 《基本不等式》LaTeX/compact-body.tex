@@ -11,10 +11,12 @@
 \tcbset{loomcompactsolution/.style={knotcommon, colback=white}}
 
 \newcommand{\loomcompactbody}[1][\thesection]{%
-  \newgeometry{top=1.5cm, bottom=1.7cm, left=1.8cm, right=2.4cm,
-    marginparwidth=1.75cm, marginparsep=0.3cm, headsep=10pt}%
+  \newgeometry{top=1.5cm, bottom=1.7cm, left=1.9cm, right=1.9cm,
+    marginparwidth=0cm, marginparsep=0pt, headsep=10pt}%
   % marginnote records the cover's text width at the start of the document.
   \edef\marginnotetextwidth{\the\textwidth}%
+  % Sync fancyhdr footer/header width with the new geometry so page numbers stay flush right.
+  \fancyhfoffset{0pt}%
   \titleformat{\section}[block]
     {\headingfont\bfseries\color{indigo}\fontsize{15}{18}\selectfont}
     {#1}{0.65em}{}

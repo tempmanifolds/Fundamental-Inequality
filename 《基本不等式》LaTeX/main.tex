@@ -51,6 +51,18 @@
 % 空心星用 pifont \ding{73} 绘制——字面 ☆(U+2606) 在部分拉丁字体里没有字形。
 \newcommand{\starref}{(\text{\ding{73}})}
 
+% 章节编号统一为「第零章」「第一章」～「第五章」，命题等仍保持阿拉伯数字 0.1、1.1
+\newcommand{\chapterordinal}{%
+  \ifcase\value{section}零\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\else\arabic{section}\fi}
+\renewcommand{\thesection}{第\chapterordinal 章}
+\renewcommand{\thetheorem}{\arabic{section}.\arabic{theorem}}
+
+% 目录取消全部引导点，并加宽一级目录编号盒以容纳「第一章」等三字中文编号
+\makeatletter
+\renewcommand{\@dotsep}{10000}
+\patchcmd{\l@section}{\setlength\@tempdima{1.5em}}{\setlength\@tempdima{3.8em}}{}{}
+\makeatother
+
 \setlist[enumerate]{leftmargin=2.3em, itemsep=2pt, topsep=3pt}
 \setlist[itemize]{leftmargin=1.6em, itemsep=2pt, topsep=3pt}
 
@@ -60,15 +72,10 @@
   {基本不等式}
   {}
   {}
-  {二〇二六年七月}
+  {2026年12月}
 
 \clearpage
 {\small\tableofcontents}
-\medskip
-\begin{strand}
-\keyword{读题记号}\quad \starref{} 表示由平方非负得到的不等式 $a^2+b^2\ge 2ab$。\par
-\starred{} 为挑战题，\starred\starred{} 为进阶挑战题。先独立尝试，遇到困难再读提示。
-\end{strand}
 \loomcompactbody
 % 原稿以 \block 标记的节标题保留手写编号，沿用简洁版的小节字号。
 \renewcommand{\block}[1]{\subsection*{#1}}

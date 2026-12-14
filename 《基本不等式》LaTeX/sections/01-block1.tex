@@ -1,10 +1,10 @@
 % ===========================================================================
-%  板块一 · 基本不等式及其变形（卡片 1 + 题 1–4）
+%  第一章 · 基本不等式及其变形（卡片 1 + 题 1–4）
 % ===========================================================================
 \section{基本不等式及其变形}
 
 \begin{strand}
-\keyword{本板块主线}：由 \starref{} 经替换得到基本不等式，认清「和」与「积」两种形态，并明确取等条件。
+\keyword{本章主线}：由 \starref{} 经替换得到基本不等式，认清「和」与「积」两种形态，并明确取等条件。
 \end{strand}
 
 \block{引例：连续打折的平均折扣}
@@ -26,7 +26,7 @@
 
 对任意实数 $a$、$b$，把 $(a-b)^2\ge 0$ 展开移项，得到本讲的出发点，记作 \starref{}：
 \[
-a^2+b^2\ge 2ab\quad(a,b\in\mathbb{R}),\ \text{当且仅当 } a=b \text{ 时取等号}. \tag{\ding{73}}
+a^2+b^2\ge 2ab\quad(a,b\text{ 为任意实数}),\ \text{当且仅当 } a=b \text{ 时取等号。} \tag{\ding{73}}
 \]
 
 设 $a,b\ge0$，则 $\sqrt a$ 和 $\sqrt b$ 都有意义。在 \starref{} 中分别用 $\sqrt a,\sqrt b$ 替换 $a,b$，得
@@ -37,17 +37,20 @@ a^2+b^2\ge 2ab\quad(a,b\in\mathbb{R}),\ \text{当且仅当 } a=b \text{ 时取�
 
 \begin{proposition}[基本不等式]
 \[
-\frac{a+b}{2}\ \ge\ \sqrt{ab}\quad(a,b>0),\ \text{当且仅当 } a=b \text{ 时取等号}.
+\frac{a+b}{2}\ \ge\ \sqrt{ab}\quad(a,b>0),\ \text{当且仅当 } a=b \text{ 时取等号。}
 \]
 \end{proposition}
 
-由 \starref{}，取等时 $\sqrt a=\sqrt b$，即 $a=b$。\textbf{两个正数的算术平均数不小于它们的几何平均数。}前面的推导还说明，允许 $a,b$ 取零时结论仍成立。%
-\sidenote{另一条推导：由 0.2 的恒等式 $(a-b)^2+4ab=(a+b)^2$ 得 $(a+b)^2\ge 4ab$；$a,b>0$ 时两边均非负，开方即得 $a+b\ge 2\sqrt{ab}$。（书 1.2.1）}
+由 \starref{}，取等时 $\sqrt a=\sqrt b$，即 $a=b$。\textbf{两个正数的算术平均数不小于它们的几何平均数。}前面的推导还说明，允许 $a,b$ 取零时结论仍成立。
+
+\begin{remark*}
+\textbf{另一条推导}：由 0.2 的恒等式 $(a-b)^2+4ab=(a+b)^2$ 得 $(a+b)^2\ge 4ab$；$a,b>0$ 时两边均非负，开方即得 $a+b\ge 2\sqrt{ab}$。
+\end{remark*}
 
 \textbf{使用步骤（比大小、放缩时）。}
 \begin{enumerate}
   \item 若要用上面的正数形式，先确认\textbf{参与放缩的两项都为正}。
-  \item 认出「和」与「积」两种形态：$a+b\ge 2\sqrt{ab}$，或 $ab\le\left(\dfrac{a+b}{2}\right)^2$；
+  \item 认出「和」与「积」两种形态：$a+b\ge 2\sqrt{ab}$，或 $ab\le\left(\dfrac{a+b}{2}\right)^2$。
   \item 写清\textbf{等号何时成立}（把 $a=b$ 代回检验）。
 \end{enumerate}
 
@@ -57,18 +60,18 @@ a^2+b^2\ge 2ab\quad(a,b\in\mathbb{R}),\ \text{当且仅当 } a=b \text{ 时取�
 \begin{center}
 \begin{tabularx}{\linewidth}{@{}l l L@{}}
 \toprule
-\multicolumn{1}{l}{\color{indigo}变形} &
+\multicolumn{1}{@{}l}{\color{indigo}变形} &
 \multicolumn{1}{l}{\color{indigo}形式} &
 \multicolumn{1}{l}{\color{indigo}记忆} \\
 \midrule
-和的下界 & $a+b\ge 2\sqrt{ab}$                  & 和 $\ge$ 两倍根号积 \\
-积的上界 & $ab\le\left(\dfrac{a+b}{2}\right)^2$ & 积 $\le$ 半和的平方 \\
-倒数对   & $\dfrac{b}{a}+\dfrac{a}{b}\ge 2$     & 互倒之和不小于 2 \\
-特例     & $a+\dfrac{1}{a}\ge 2$                & $a$ 与 $\dfrac1a$（$a>0$） \\
+和的下界 & $a+b\ge 2\sqrt{ab}$                  & 和 $\ge$ 两倍根号积 \\\addlinespace[4pt]
+积的上界 & $ab\le\left(\dfrac{a+b}{2}\right)^2$ & 积 $\le$ 半和的平方 \\\addlinespace[5.5pt]
+倒数对   & $\dfrac{b}{a}+\dfrac{a}{b}\ge 2$     & 互倒之和不小于 2 \\\addlinespace[5.5pt]
+特例     & $a+\dfrac{1}{a}\ge 2$                & $a$ 与 $\dfrac1a$（$a>0$） \\\addlinespace[3pt]
 \bottomrule
 \end{tabularx}
 \end{center}
-\end{minipage}\par
+\end{minipage}\par\medskip
 
 % 注释开关：易错提醒（自总结版可 \iffalse … \fi 注释）
 \textbf{易错提醒。}
@@ -78,14 +81,14 @@ a^2+b^2\ge 2ab\quad(a,b\in\mathbb{R}),\ \text{当且仅当 } a=b \text{ 时取�
 \end{itemize}
 
 \begin{remark*}
-想一想：\textbf{(1)} 再取 $(a,b)=(0,4)$，比较 $\left(\dfrac{a+b}{2}\right)^2\ge ab$ 与 $\dfrac{a+b}{2}\ge\sqrt{ab}$ 的真假。由前者开方得到后者，为什么要先检查 $a+b$ 的符号？\quad
-\textbf{(2)} 取 $a=0,b=4$ 时，能写出 $\dfrac1a$ 吗？
+想一想：\textbf{(1)} 取 $(a,b)=(-1,-4)$，比较 $\left(\dfrac{a+b}{2}\right)^2\ge ab$ 与 $\dfrac{a+b}{2}\ge\sqrt{ab}$ 的真假——因为 $\sqrt{(a+b)^2}=|a+b|$，由前者开方得到后者，必须先确认什么符号条件？\quad
+\textbf{(2)} 再取 $(a,b)=(0,4)$，基本不等式还成立吗？上方表格里的「倒数对」和「特例」还能用吗？
 \end{remark*}
 
 \begin{problem}{题 1 （作差与公式的选择）}
 比较下列各组数的大小，说明理由。
 
-(1) 设 $a,b>0$，比较 $\dfrac ab+\dfrac ba$ 与 $2$。
+(1) 设 $a,b>0$，比较 $\dfrac ab+\dfrac ba$ 与 $2$。\par\smallskip
 
 以下设 $a$ 为任意实数。
 

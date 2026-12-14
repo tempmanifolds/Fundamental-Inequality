@@ -253,17 +253,17 @@
 % ===========================================================================
 % 括号注记一律用正体：中文斜体在 Windows 会映射成楷体，看着"歪"（见 pitfalls）。
 \newtheoremstyle{loomplain}{6pt}{6pt}{\normalfont}{0pt}
-  {\headingfont\bfseries\color{indigo}}{.}{0.5em}
-  {\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\color{inkiron}(#3)}}
+  {\headingfont\bfseries\color{indigo}}{。}{0.2em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{{\normalfont\color{inkiron}（#3）}}}
 \newtheoremstyle{loomdefn}{6pt}{6pt}{\normalfont}{0pt}
-  {\headingfont\bfseries\color{madder}}{.}{0.5em}
-  {\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\color{inkiron}(#3)}}
+  {\headingfont\bfseries\color{madder}}{。}{0.2em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{{\normalfont\color{inkiron}（#3）}}}
 \newtheoremstyle{loomexm}{6pt}{6pt}{\normalfont}{0pt}
-  {\headingfont\bfseries\color{weld!75!inkiron}}{.}{0.5em}
-  {\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\color{inkiron}(#3)}}
+  {\headingfont\bfseries\color{weld!75!inkiron}}{。}{0.2em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{{\normalfont\color{inkiron}（#3）}}}
 \newtheoremstyle{loomrem}{6pt}{6pt}{\normalfont}{0pt}
-  {\headingfont\bfseries\color{madder}}{.}{0.5em}
-  {\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\color{inkiron}(#3)}}
+  {\headingfont\bfseries\color{madder}}{。}{0.2em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{{\normalfont\color{inkiron}（#3）}}}
 
 \theoremstyle{loomplain}
 \newtheorem{theorem}{定理}[section]
@@ -306,7 +306,17 @@
 
 % proofs end on a tiny woven tile instead of the usual tombstone
 \renewcommand{\qedsymbol}{\loomtile{inkiron}}
-\renewcommand{\proofname}{\normalfont\headingfont\bfseries\color{selvage}证明}
+\renewcommand{\proofname}{证明}
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}%
+  \normalfont \topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep
+        \normalfont\headingfont\bfseries\color{selvage}%
+    #1\@addpunct{。}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
 
 % optional inline knot-ID stamp (ties to an L01/L02 claim-DAG habit)
 \newcommand{\weaveid}[1]{\leavevmode

@@ -1,63 +1,60 @@
 % ===========================================================================
-%  板块二 · 基本不等式的几何解释（卡片 2 + 题 5）
+%  第二章 · 基本不等式的几何解释（卡片 2 + 题 5）
 % ===========================================================================
 \section{基本不等式的几何解释}
 
 \begin{strand}
-\keyword{本板块主线}：半弦不过半径。
+\keyword{本章主线}：半弦不过半径。
 \end{strand}
 
-\block{知识精讲：构图}
+\block{知识精讲：构图动机}
 
-\starref{} 有一张著名的图：\keyword{赵爽弦图}。四个直角三角形（直角边 $a$、$b$）拼入大正方形，四个三角形面积之和 $2ab$ 不超过大正方形面积 $a^2+b^2$，空隙恰是 $(a-b)^2$。
+\starref{} 有一张著名的图：\keyword{赵爽弦图}。四个全等的直角三角形（直角边为 $a$、$b$）以斜边 $\sqrt{a^2+b^2}$ 为边拼成大正方形（面积 $a^2+b^2$），四个三角形面积之和 $2ab$ 不超过大正方形面积，中间空隙恰是 $(a-b)^2$。赵爽弦图在\textbf{二维用面积}解释 \starref{}，下面我们在\textbf{一维用线段长度}解释基本不等式。
 
-对 $a,b>0$，怎样用两条线段表示 $\dfrac{a+b}{2}$ 和 $\sqrt{ab}$？先从容易作出的半和开始。
+对 $a,b>0$，怎样用两条线段表示 $\dfrac{a+b}{2}$ 和 $\sqrt{ab}$？先从容易作出的半和开始，顺着下面三个问题构图：
 
 \begin{itemize}
   \item 问题 1：$\dfrac{a+b}{2}$ 与 $\sqrt{ab}$ 都是长度——把长为 $a$、$b$ 的两条线段首尾相接：在直线上取 $A$、$E$、$B$，使 $AE=a$，$EB=b$；取 $AB$ 的中点 $O$，则 $OA=OB=\dfrac{a+b}{2}$。
-  \item 问题 2：长为 $\dfrac{a+b}{2}$ 的线段有多少条？——以 $O$ 为圆心、$\dfrac{a+b}{2}$ 为半径作圆，每条半径都是。
-  \item 问题 3：$\sqrt{ab}$ 在哪里？——过 $E$ 作 $AB$ 的垂线，交半圆于 $D$，连接 $AD$、$BD$。由圆周角定理（0.3），$\angle ADB=90^\circ$；由射影定理（0.3），$DE^2=AE\cdot EB=ab$，即 $DE=\sqrt{ab}$。
-  \item 比较长度。若 $E\ne O$，直角三角形 $DEO$ 的斜边 $DO$ 长于直角边 $DE$。若 $E=O$，两条线段重合。故 $DE\le DO$，即 $\sqrt{ab}\le\dfrac{a+b}{2}$。
+  \item 问题 2：长为 $\dfrac{a+b}{2}$ 的线段有多少条？——以 $O$ 为圆心、$\dfrac{a+b}{2}$ 为半径作半圆，每条半径的长都是 $\dfrac{a+b}{2}$。
+  \item 问题 3：$\sqrt{ab}$ 在哪里？——过 $E$ 作 $AB$ 的垂线，交半圆于 $D$，连接 $AD$、$BD$、$DO$。猜一猜，图中哪条线段的长恰为 $\sqrt{ab}$？它与半径 $DO$ 相比谁更长？
 \end{itemize}
 
 \begin{center}
 \begin{tikzpicture}[scale=1.05, line cap=round]
-  % 半圆：直径 AB，AE=a=1.4, EB=b=3.6，半径 r=2.5
+  % 半圆：直径 AB，AE=a=1.2, EB=b=3.8，半径 r=2.5
   \coordinate (A) at (0,0);
   \coordinate (B) at (5,0);
   \coordinate (O) at (2.5,0);
-  \coordinate (E) at (1.4,0);
-  \coordinate (D) at (1.4,2.2449); % sqrt(1.4*3.6)=sqrt(5.04)
+  \coordinate (E) at (1.2,0);
+  \coordinate (D) at (1.2,2.1354); % sqrt(1.2*3.8)=sqrt(4.56)
   \draw[inkiron] (A) -- (B);
   \draw[inkiron] (B) arc (0:180:2.5);
   \draw[selvage] (A) -- (D) -- (B);
-  \draw[madder, very thick] (E) -- (D) node[midway, left, madder]{\small $\sqrt{ab}$};
-  \draw[indigo, very thick] (O) -- (D) node[pos=0.26, right=3pt, indigo]{\small $\dfrac{a+b}{2}$};
+  \draw[madder, very thick] (E) -- (D);
+  \draw[indigo, very thick] (O) -- (D) node[pos=0.35, right=3pt, indigo]{\small $\dfrac{a+b}{2}$};
   % 直角记号
-  \draw[inkiron] (1.4,0.16) -- (1.56,0.16) -- (1.56,0);
+  \draw[inkiron] (1.2,0.16) -- (1.36,0.16) -- (1.36,0);
   % 点与标注
   \foreach \p/\n/\where in {A/A/below, B/B/below, O/O/below, E/E/below, D/D/above}{
     \fill[inkiron] (\p) circle (1.3pt);
     \node[\where, inkiron] at (\p) {\small $\n$};
   }
-  \draw[weld, |-|] (0,-0.55) -- node[below, weld]{\small $a$} (1.4,-0.55);
-  \draw[weld, |-|] (1.4,-0.55) -- node[below, weld]{\small $b$} (5,-0.55);
+  \draw[weld, |-|] (0,-0.68) -- node[below, weld]{\small $a$} (1.2,-0.68);
+  \draw[weld, |-|] (1.2,-0.68) -- node[below, weld]{\small $b$} (5,-0.68);
 \end{tikzpicture}
 \end{center}
-
-\textbf{等号的位置。}半弦等于半径，只能是垂足 $E$ 与圆心 $O$ 重合，此时 $a=b$，$D$ 位于半圆最高点，$DE$ 本身就是一条半径。「当且仅当 $a=b$ 取等号」在图上对应一个确定的位置。
 
 \begin{problem}{题 5 （半圆中的构造）}
 在直线上依次取点 $A$、$E$、$B$，使 $AE=a$，$EB=b$（$a,b>0$）。以 $AB$ 为直径、中点 $O$ 为圆心作半圆，过 $E$ 作 $AB$ 的垂线交半圆于 $D$，连接 $AD$、$BD$、$DO$。
 
 (1) 说明 $\angle ADB=90^\circ$，并用射影定理求 $DE$（用 $a$、$b$ 表示）；
 
-(2) 比较 $DE$ 与 $DO$，写出对应的不等式。
+(2) 比较 $DE$ 与 $DO$，写出对应的不等式；
 
 (3) 等号成立时，$E$、$D$ 各在什么位置？此时 $a$、$b$ 满足什么关系？
 
 \textbf{追问}\quad 在同一条直径上，两个不同的垂足到圆心的距离相等。对应的两条半弦等长吗？为什么？
-\hint{先遮住构图说明，试着用 0.3 的两条定理还原证明。追问中，哪两条线段的长度保持不变？}
+\hint{综合运用 0.3 的两条定理求 $DE$；比较 $DE$ 与 $DO$ 时，注意讨论 $E$ 与 $O$ 是否重合。追问中，哪两条线段的长度保持不变？}
 \end{problem}
 
 \clearpage

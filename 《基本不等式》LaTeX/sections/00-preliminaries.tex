@@ -26,16 +26,18 @@ a-b>0 \iff a>b,\qquad a-b=0 \iff a=b,\qquad a-b<0 \iff a<b.
 \[
 \frac{a+m}{b+m}-\frac ab=\frac{b(a+m)-a(b+m)}{b(b+m)}=\frac{m(b-a)}{b(b+m)},
 \]
-分子、分母的每个因子均为正数，故差为正，不等式成立。（书例 1.1-2）
+分子、分母的每个因子均为正数，故差为正，不等式成立。
 \end{proof}
 
-\sidenote{传递性：由 $A\ge B$ 与 $B\ge C$ 可得 $A\ge C$。本讲中多次以「链式放缩」的形式出现（题 3）。}
+\begin{remark*}
+\textbf{传递性}：由 $A\ge B$ 与 $B\ge C$ 可得 $A\ge C$。本讲中多次以「链式放缩」的形式出现（如题 3）。
+\end{remark*}
 
 \block{0.2 平方的非负性}
 
 任意实数的平方都非负，只有 $0$ 的平方等于 $0$。取这个实数为 $a-b$，就有
 \[
-(a-b)^2\ge 0,\quad\text{当且仅当 } a=b \text{ 时取等号}.
+(a-b)^2\ge 0,\quad\text{当且仅当 } a=b \text{ 时取等号。}
 \]
 用完全平方公式 $(a\pm b)^2=a^2\pm 2ab+b^2$ 展开，还能得到一个后面要用的恒等式。
 \[
@@ -44,9 +46,9 @@ a-b>0 \iff a>b,\qquad a-b=0 \iff a=b,\qquad a-b<0 \iff a<b.
 
 \block{0.3 圆周角定理与射影定理}
 
-以下两条定理在板块二与拓展 A 中直接使用。
+以下两条定理在第二章与拓展 A 中直接使用。
 
-\begin{proposition}[圆周角定理（直径情形）]
+\begin{proposition}[圆周角定理·直径情形]
 设 $AB$ 是圆 $O$ 的直径，$D$ 为圆上异于 $A$、$B$ 的点，则 $\angle ADB=90^\circ$。
 \end{proposition}
 
@@ -56,7 +58,7 @@ $\angle ADB=\angle ODA+\angle ODB=\angle OAD+\angle OBD$，代入内角和 $180^
 \end{proof}
 
 \newpage
-\begin{proposition}[射影定理（高的情形）]
+\begin{proposition}[射影定理·高的情形]
 直角三角形斜边上的高，是垂足所分斜边两段的比例中项：设高为 $h$，两段长为 $p$、$q$，则
 \[
 h^2=pq.
@@ -65,45 +67,57 @@ h^2=pq.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.0, line cap=round]
-  % Rt 三角形：直角在 C，斜边 AB，高 CD=h，AD=p=1.5，DB=q=3，h=sqrt(4.5)
+  % Rt 三角形：直角在 D，斜边 AB，高 DE=h，AE=p=1.5，EB=q=3，h=sqrt(4.5)
   \coordinate (A) at (0,0);
   \coordinate (B) at (4.5,0);
-  \coordinate (D) at (1.5,0);
-  \coordinate (C) at (1.5,2.1213);
-  \draw[inkiron] (A) -- (B) -- (C) -- cycle;
-  \draw[madder, very thick] (C) -- (D) node[midway, right, madder]{\small $h$};
-  % 直角记号：垂足 D 处
+  \coordinate (E) at (1.5,0);
+  \coordinate (D) at (1.5,2.1213);
+  \draw[inkiron] (A) -- (B) -- (D) -- cycle;
+  \draw[madder, very thick] (D) -- (E) node[midway, right, madder]{\small $h$};
+  % 直角记号：垂足 E 处
   \draw[inkiron] (1.5,0.18) -- (1.68,0.18) -- (1.68,0);
-  % 直角记号：顶点 C 处
-  \coordinate (P1) at ($(C)!0.3cm!(A)$);
-  \coordinate (P2) at ($(C)!0.3cm!(B)$);
-  \coordinate (P3) at ($(P1)+(P2)-(C)$);
+  % 直角记号：顶点 D 处
+  \coordinate (P1) at ($(D)!0.18cm!(A)$);
+  \coordinate (P2) at ($(D)!0.18cm!(B)$);
+  \coordinate (P3) at ($(P1)+(P2)-(D)$);
   \draw[inkiron] (P1) -- (P3) -- (P2);
-  \foreach \p/\n/\where in {A/A/below, B/B/below, D/D/below, C/C/above}{
+  \foreach \p/\n/\where in {A/A/below, B/B/below, E/E/below, D/D/above}{
     \fill[inkiron] (\p) circle (1.3pt);
     \node[\where, inkiron] at (\p) {\small $\n$};
   }
-  \draw[weld, |-|] (0,-0.5) -- node[below, weld]{\small $p$} (1.5,-0.5);
-  \draw[weld, |-|] (1.5,-0.5) -- node[below, weld]{\small $q$} (4.5,-0.5);
+  \draw[weld, |-|] (0,-0.68) -- node[below, weld]{\small $p$} (1.5,-0.68);
+  \draw[weld, |-|] (1.5,-0.68) -- node[below, weld]{\small $q$} (4.5,-0.68);
 \end{tikzpicture}
 \end{center}
 
-\begin{proof}
-如图，设 $\mathrm{Rt}\triangle ACB$ 中 $\angle ACB=90^\circ$，$CD\perp AB$ 于 $D$，$AD=p$，$DB=q$，$CD=h$。
+\begin{proof}[证法一（相似三角形）]
+如图，设 $\mathrm{Rt}\triangle ADB$ 中 $\angle ADB=90^\circ$，$DE\perp AB$ 于 $E$，$AE=p$，$EB=q$，$DE=h$。
 
-在 $\mathrm{Rt}\triangle ADC$ 中，$\angle ADC=90^\circ$，故 $\angle DAC+\angle DCA=90^\circ$；又 $\angle ACB=90^\circ$ 给出 $\angle DCA+\angle DCB=90^\circ$。两式对照，得
+在 $\mathrm{Rt}\triangle AED$ 中，$\angle AED=90^\circ$，故 $\angle DAE+\angle ADE=90^\circ$；又 $\angle ADB=90^\circ$ 给出 $\angle ADE+\angle BDE=90^\circ$。两式对照，得
 \[
-\angle DAC=\angle DCB.
+\angle DAE=\angle BDE.
 \]
-于是在 $\triangle ADC$ 与 $\triangle CDB$ 中，$\angle ADC=\angle CDB=90^\circ$，$\angle DAC=\angle DCB$，由两角对应相等得
+于是在 $\triangle AED$ 与 $\triangle DEB$ 中，$\angle AED=\angle DEB=90^\circ$，$\angle DAE=\angle BDE$，由两角对应相等得
 \[
-\triangle ADC \sim \triangle CDB.
+\triangle AED \sim \triangle DEB.
 \]
 对应边成比例：
 \[
-\frac{AD}{CD}=\frac{CD}{DB},\qquad\text{即}\qquad \frac{p}{h}=\frac{h}{q},
+\frac{AE}{DE}=\frac{DE}{EB},\qquad\text{即}\qquad \frac{p}{h}=\frac{h}{q},
 \]
 故 $h^2=pq$。
 \end{proof}
+
+\begin{proof}[证法二（勾股定理）]
+在 $\mathrm{Rt}\triangle ADB$、$\mathrm{Rt}\triangle AED$、$\mathrm{Rt}\triangle BED$ 中分别应用勾股定理，并结合 0.2 的完全平方公式：
+\[
+(p+q)^2=AB^2=AD^2+BD^2=(p^2+h^2)+(q^2+h^2)=p^2+q^2+2h^2.
+\]
+展开左边得 $p^2+2pq+q^2=p^2+q^2+2h^2$，两边消去 $p^2+q^2$ 再除以 $2$，即得 $h^2=pq$。
+\end{proof}
+
+\begin{remark*}
+由 $h^2=pq$ 与勾股定理还可立得 $AD^2=p^2+h^2=p^2+pq=p(p+q)=AE\cdot AB$（直角边的平方等于它在斜边上的射影与斜边的乘积），拓展 A 将用到这一结论。
+\end{remark*}
 
 \clearpage
